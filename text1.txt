@@ -1,0 +1,1209 @@
+PROJECT: SCHOOL ERP – PROFESSIONAL HIGH-PERFORMANCE SCHOOL MANAGEMENT SYSTEM
+
+1. PROJECT VISION
+
+Develop a complete, modern, professional, secure, lightweight, and high-performance School Management ERP System using native PHP and MySQL.
+
+The application must be a real full-stack web application with a fully functional backend, database, authentication, authorization, dashboards, reports, and administrative modules.
+
+The most important development priorities are:
+
+1. Maximum performance and minimum loading time.
+2. Lag-free user experience.
+3. Clean and maintainable architecture.
+4. Strong security.
+5. Database optimization.
+6. Responsive and premium UI/UX.
+7. Modular and scalable development.
+8. Easy installation on shared hosting and VPS.
+9. Reliable functionality without unnecessary complexity.
+
+Do not sacrifice performance by adding unnecessary libraries, animations, plugins, or frontend frameworks.
+
+The final system should feel fast even when the database contains thousands of students and extensive academic records.
+
+2. TECHNOLOGY STACK
+
+Backend
+
+- PHP 8.2+ (prefer PHP 8.3+).
+- Native PHP with Object-Oriented Programming.
+- MVC architecture.
+- MySQL 8+ / MariaDB compatible.
+- PDO prepared statements.
+- Composer for dependency management.
+
+Frontend
+
+- HTML5.
+- CSS3.
+- Bootstrap 5.3.
+- Vanilla JavaScript (ES6+).
+- Fetch API.
+- Chart.js only where charts are required.
+- Font Awesome or Lucide icons.
+
+Architecture
+
+Use a lightweight server-rendered architecture.
+
+Avoid:
+
+- Laravel.
+- React.
+- Vue.
+- Angular.
+- Heavy JavaScript frameworks.
+- Unnecessary npm build processes.
+- Excessive third-party libraries.
+
+Use AJAX selectively for interactive operations.
+
+Do not turn every page into an AJAX application. Use normal server-rendered pages when they are more efficient and reliable.
+
+3. PERFORMANCE-FIRST ARCHITECTURE
+
+This is one of the most important requirements.
+
+Design the complete application around performance.
+
+A. Lightweight PHP Architecture
+
+- Use reusable PHP components.
+- Separate controllers, models, services, and views.
+- Keep business logic outside view files.
+- Avoid unnecessary abstraction layers.
+- Avoid duplicate database queries.
+- Use lazy initialization where appropriate.
+- Load only required modules.
+- Use Composer class autoloading.
+- Implement centralized error handling.
+
+B. Database Optimization
+
+Use MySQL efficiently.
+
+Requirements:
+
+- Proper relational database design.
+- Add indexes to frequently queried columns.
+- Use composite indexes for common filter combinations.
+- Avoid SELECT *.
+- Retrieve only required columns.
+- Use prepared statements.
+- Use efficient JOIN queries.
+- Avoid N+1 query problems.
+- Use database transactions for critical operations.
+- Optimize aggregate queries.
+- Avoid unnecessary database calls.
+- Use EXPLAIN to analyze slow queries.
+- Implement pagination for all large datasets.
+
+Create a slow-query logging mechanism for development and diagnostics.
+
+C. Caching System
+
+Implement lightweight caching.
+
+Use:
+
+- PHP OPcache.
+- MySQL query optimization.
+- File-based application cache where appropriate.
+- Cached dashboard statistics.
+- Cached school settings.
+- Cached permission data.
+
+Cache requirements:
+
+- Set suitable expiration times.
+- Invalidate cache after relevant database updates.
+- Do not cache sensitive user-specific information across accounts.
+- Never serve stale financial or attendance information when accuracy is important.
+
+If Redis is available, support optional Redis caching, but Redis must not be required to run the system.
+
+D. Frontend Performance
+
+- Minimize CSS and JavaScript.
+- Avoid large UI libraries.
+- Load JavaScript with defer when possible.
+- Use CSS transitions instead of heavy animation libraries.
+- Optimize images.
+- Use WebP where suitable.
+- Lazy-load images.
+- Avoid unnecessary DOM manipulation.
+- Avoid excessive real-time polling.
+- Load charts only on pages that need them.
+- Use pagination instead of rendering thousands of table rows.
+- Avoid excessive modal windows.
+- Prevent duplicate form submissions.
+
+E. Asset Management
+
+Create separate CSS and JS files by module.
+
+Example:
+
+assets/
+css/
+core.css
+layout.css
+dashboard.css
+students.css
+attendance.css
+finance.css
+responsive.css
+
+js/
+core.js
+dashboard.js
+students.js
+attendance.js
+finance.js
+
+Only load the assets required by the current page.
+
+Use versioned asset URLs for reliable browser caching.
+
+F. Performance Targets
+
+Use these as development and testing goals, not guaranteed hosting-independent results:
+
+- Initial dashboard rendering: under 1.5 seconds on a properly configured test server.
+- Common page navigation: under 1 second after warm-up.
+- Lightweight AJAX operations: under 500 milliseconds where practical.
+- No unnecessary full-page reloads.
+- No blocking JavaScript on initial page load.
+- No unbounded database queries.
+- No layout shifts caused by images loading.
+- Smooth interaction on low-end Android devices.
+
+Measure performance using actual test data and document the results.
+
+4. USER ROLES AND RBAC
+
+Build a complete Role-Based Access Control system.
+
+Super Administrator
+
+- Complete system access.
+- Manage administrators.
+- Manage roles and permissions.
+- Manage school settings.
+- Manage academic sessions.
+- Manage backups.
+- View system analytics.
+- View audit logs.
+- Configure modules.
+
+School Administrator / Headmaster
+
+- Manage students.
+- Manage teachers.
+- Manage employees.
+- Manage classes.
+- Manage sections.
+- Manage subjects.
+- Manage attendance.
+- Manage examinations.
+- Manage results.
+- Manage finances.
+- Manage notices.
+- View reports.
+
+Teacher
+
+- View assigned classes.
+- View assigned subjects.
+- Manage assigned student attendance.
+- Enter examination marks.
+- Manage homework.
+- Upload learning materials.
+- View routines.
+- Communicate with parents.
+
+Student
+
+- View personal profile.
+- View attendance.
+- View results.
+- View routines.
+- View homework.
+- Download study materials.
+- View payment history.
+- View notices.
+
+Parent / Guardian
+
+- View linked children.
+- View attendance.
+- View results.
+- View invoices.
+- View payment history.
+- View homework.
+- Communicate with teachers.
+
+Accountant
+
+- Manage fee structures.
+- Generate invoices.
+- Record payments.
+- Manage expenses.
+- Generate financial reports.
+
+Librarian
+
+- Manage books.
+- Manage inventory.
+- Issue and return books.
+- Track overdue books.
+
+Permission System
+
+Create dynamic permissions.
+
+Examples:
+
+- students.view
+- students.create
+- students.update
+- students.delete
+- attendance.view
+- attendance.mark
+- exams.manage
+- results.publish
+- fees.collect
+- reports.export
+
+Check permissions on the server for every protected route and operation.
+
+Never rely only on hiding frontend buttons.
+
+5. MODERN DASHBOARD
+
+Create a premium dashboard with:
+
+Statistics:
+
+- Total Students.
+- Total Teachers.
+- Total Employees.
+- Total Parents.
+- Total Classes.
+- Today's Attendance.
+- Monthly Fee Collection.
+- Outstanding Fees.
+- Monthly Expenses.
+
+Charts:
+
+- Student enrollment.
+- Attendance trends.
+- Monthly income.
+- Monthly expenses.
+- Examination performance.
+
+Other widgets:
+
+- Recent admissions.
+- Recent payments.
+- Upcoming examinations.
+- Recent announcements.
+- Recent activities.
+
+Performance requirements:
+
+- Load only relevant statistics.
+- Cache suitable non-critical statistics.
+- Load charts only when needed.
+- Avoid running multiple expensive queries for every dashboard widget.
+- Provide skeleton loading only where asynchronous loading is used.
+
+Different roles must receive different dashboard information.
+
+6. STUDENT MANAGEMENT
+
+Implement complete student CRUD.
+
+Student fields:
+
+- Unique student ID.
+- Admission number.
+- Full name.
+- Photograph.
+- Date of birth.
+- Gender.
+- Blood group.
+- Present address.
+- Permanent address.
+- Admission date.
+- Class.
+- Section.
+- Roll number.
+- Academic session.
+- Previous school.
+- Status.
+
+Guardian information:
+
+- Father's name.
+- Father's phone.
+- Mother's name.
+- Mother's phone.
+- Guardian name.
+- Guardian phone.
+- Guardian email.
+- Occupation.
+- Address.
+
+Features:
+
+- Add students.
+- Edit students.
+- View profiles.
+- Archive students.
+- Promote students.
+- Transfer students.
+- Search students.
+- Filter students.
+- Bulk Excel import.
+- Excel export.
+- PDF export.
+
+Student ID Card:
+
+- School logo.
+- School name.
+- Student photo.
+- Student name.
+- Student ID.
+- Class.
+- Section.
+- Roll.
+- Guardian phone.
+- Unique QR code.
+
+7. TEACHER AND EMPLOYEE MANAGEMENT
+
+Teacher information:
+
+- Teacher ID.
+- Name.
+- Photo.
+- Gender.
+- Date of birth.
+- Phone.
+- Email.
+- Address.
+- Qualification.
+- Designation.
+- Joining date.
+- Salary.
+- Assigned subjects.
+- Assigned classes.
+
+Features:
+
+- Teacher CRUD.
+- Employee CRUD.
+- Teacher assignments.
+- Employee attendance.
+- Salary management.
+- Leave management.
+- Employee ID cards.
+- Teacher reports.
+
+8. ACADEMIC MANAGEMENT
+
+Dynamic academic configuration.
+
+Manage:
+
+- Academic sessions.
+- Classes.
+- Sections.
+- Subjects.
+- Departments.
+- Groups.
+- Class teachers.
+- Subject teachers.
+- Student enrollments.
+
+Example classes:
+Play, Nursery, KG, Class 1–10, Class 11, Class 12.
+
+All classes, subjects, and sections must be configurable from the administrator dashboard.
+
+Do not hardcode academic structures.
+
+9. ATTENDANCE MANAGEMENT
+
+Student attendance statuses:
+
+- Present.
+- Absent.
+- Late.
+- Leave.
+
+Features:
+
+- Daily attendance.
+- Class-wise attendance.
+- Section-wise attendance.
+- Bulk attendance.
+- Attendance correction.
+- Monthly reports.
+- Attendance percentage.
+- Attendance history.
+
+QR Attendance
+
+Use a mobile camera to scan student QR codes.
+
+Process:
+
+1. Scan QR code.
+2. Validate the student ID on the server.
+3. Verify student enrollment.
+4. Verify attendance session.
+5. Check existing attendance.
+6. Record attendance.
+7. Display confirmation.
+
+Prevent duplicate attendance.
+
+Use a secure scanning interface with minimal JavaScript dependencies.
+
+Employee Attendance
+
+- Daily attendance.
+- Monthly attendance.
+- Leave applications.
+- Leave approval.
+- Attendance reports.
+
+10. EXAMINATION AND RESULTS
+
+Examination types:
+
+- Class Test.
+- Monthly Examination.
+- Half-Yearly.
+- Annual.
+- Model Test.
+- Final Examination.
+
+Features:
+
+- Create examinations.
+- Assign classes.
+- Assign subjects.
+- Configure marks.
+- Configure pass marks.
+- Enter marks.
+- Bulk mark entry.
+- Publish results.
+- Generate report cards.
+
+Result calculations:
+
+- Total marks.
+- Obtained marks.
+- Grade.
+- GPA.
+- Merit position.
+- Pass/fail.
+
+Support configurable Bangladesh education grading systems.
+
+Generate professional PDF report cards.
+
+11. CLASS ROUTINE
+
+- Create class routines.
+- Assign subjects.
+- Assign teachers.
+- Set periods.
+- Set start/end times.
+- Assign classrooms.
+- Prevent scheduling conflicts.
+- Teacher-wise routines.
+- Class-wise routines.
+- Printable timetable.
+
+12. FEES AND ACCOUNTING
+
+Fee categories:
+
+- Admission fee.
+- Monthly tuition fee.
+- Examination fee.
+- Registration fee.
+- Transport fee.
+- Library fee.
+- Other fees.
+
+Features:
+
+- Fee structures.
+- Student fee assignments.
+- Monthly invoices.
+- Annual invoices.
+- Partial payments.
+- Discounts.
+- Scholarships.
+- Due payments.
+- Payment receipts.
+- Payment history.
+
+Payment methods:
+
+- Cash.
+- Bank.
+- bKash.
+- Nagad.
+- SSLCommerz.
+- Other configurable methods.
+
+Only mark online transactions as paid after verified server-side payment confirmation.
+
+Accounting:
+
+- Income.
+- Expenses.
+- Expense categories.
+- Financial summaries.
+- Monthly reports.
+- Date-range reports.
+- Outstanding balances.
+
+Use transaction-safe payment processing and prevent duplicate payment records.
+
+13. HOMEWORK AND ASSIGNMENTS
+
+Teacher:
+
+- Create assignments.
+- Assign class and subject.
+- Add descriptions.
+- Upload attachments.
+- Set deadlines.
+- Review submissions.
+- Give marks and feedback.
+
+Student:
+
+- View homework.
+- Download files.
+- Submit assignments.
+- View feedback.
+
+14. LIBRARY MANAGEMENT
+
+- Book management.
+- Book categories.
+- Authors.
+- ISBN.
+- Book inventory.
+- Issue books.
+- Return books.
+- Overdue tracking.
+- Fine calculation.
+- Library reports.
+
+15. TRANSPORT MANAGEMENT
+
+- Vehicle management.
+- Driver management.
+- Route management.
+- Stop management.
+- Student route assignment.
+- Transport fees.
+- Transport reports.
+
+16. ADMISSION MANAGEMENT
+
+Online admission applications.
+
+Application fields:
+
+- Student details.
+- Guardian details.
+- Previous academic details.
+- Requested class.
+- Required documents.
+
+Features:
+
+- Application submission.
+- Application review.
+- Approval.
+- Rejection.
+- Application status tracking.
+- Admission confirmation.
+- Automatic student account creation after approval.
+
+17. COMMUNICATION SYSTEM
+
+Implement:
+
+- Announcements.
+- Notices.
+- Internal messaging.
+- Parent communication.
+- Teacher communication.
+- Notification center.
+
+Notification events:
+
+- Attendance updates.
+- Result publication.
+- Homework assignments.
+- Fee reminders.
+- Payment confirmation.
+- Upcoming exams.
+
+Support optional email and SMS integrations.
+
+Avoid excessive polling. Use a reasonable notification refresh interval or user-triggered refresh.
+
+18. CERTIFICATES AND DOCUMENTS
+
+Generate:
+
+- Testimonial.
+- Transfer Certificate.
+- Character Certificate.
+- Study Certificate.
+- Admission Certificate.
+- Student ID Card.
+- Examination Admit Card.
+
+Provide PDF download and printing.
+
+19. REPORTS AND ANALYTICS
+
+Student reports:
+
+- Student list.
+- Class-wise students.
+- Admission reports.
+- Attendance reports.
+
+Academic reports:
+
+- Examination results.
+- Subject performance.
+- Grade distribution.
+
+Financial reports:
+
+- Fee collection.
+- Outstanding fees.
+- Expense reports.
+- Income reports.
+
+Employee reports:
+
+- Employee list.
+- Attendance.
+- Salary reports.
+
+All reports must support filters and pagination.
+
+Support PDF, Excel, and CSV export.
+
+For large exports, process data in batches instead of loading all records into memory.
+
+20. PREMIUM UI/UX DESIGN
+
+Create a professional SaaS-style ERP interface.
+
+Design:
+
+- Modern sidebar.
+- Top navigation.
+- Clean dashboard.
+- Professional cards.
+- Minimal animations.
+- Responsive tables.
+- Search and filter components.
+- Toast messages.
+- Loading indicators.
+- Confirmation dialogs.
+- Light and dark modes.
+
+Color scheme:
+
+- Primary: Indigo / Blue.
+- Secondary: Slate.
+- Background: Light Gray.
+- Dark theme: Deep Slate.
+
+UX Requirements
+
+- Fast navigation.
+- Consistent layout.
+- No unnecessary animations.
+- No excessive gradients.
+- No oversized elements.
+- Mobile-friendly forms.
+- Touch-friendly buttons.
+- Readable tables.
+- Proper empty states.
+- Clear error messages.
+- Consistent typography.
+
+Mobile Optimization
+
+The ERP must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Android phones.
+- iPhones.
+
+Use responsive tables or card-based layouts on smaller screens.
+
+21. DATABASE DESIGN
+
+Use a normalized MySQL database.
+
+Required tables:
+
+Authentication:
+
+- users
+- roles
+- permissions
+- user_roles
+- role_permissions
+- password_resets
+
+Students:
+
+- students
+- guardians
+- student_guardians
+- student_enrollments
+
+Employees:
+
+- teachers
+- employees
+- teacher_assignments
+- employee_attendance
+- leave_applications
+
+Academics:
+
+- academic_sessions
+- classes
+- sections
+- subjects
+- class_subjects
+
+Attendance:
+
+- student_attendance
+- attendance_sessions
+
+Examination:
+
+- examinations
+- exam_subjects
+- exam_marks
+- grading_systems
+
+Finance:
+
+- fee_categories
+- fee_structures
+- student_fees
+- invoices
+- invoice_items
+- payments
+- expenses
+- expense_categories
+
+Other:
+
+- class_routines
+- homework
+- homework_submissions
+- books
+- book_categories
+- book_issues
+- vehicles
+- transport_routes
+- transport_assignments
+- announcements
+- notifications
+- messages
+- admission_applications
+- certificates
+- system_settings
+- audit_logs
+
+Database requirements:
+
+- Proper foreign keys.
+- Unique constraints.
+- Composite indexes.
+- Appropriate data types.
+- Created and updated timestamps.
+- Referential integrity.
+- Database transactions.
+
+Use database migrations and seeders.
+
+22. SECURITY
+
+Implement:
+
+- Password hashing.
+- CSRF protection.
+- XSS protection.
+- SQL injection protection.
+- Secure sessions.
+- Session regeneration after login.
+- Login rate limiting.
+- Secure file uploads.
+- MIME verification.
+- Access control.
+- Role validation.
+- Audit logs.
+- Secure password reset.
+- Secure logout.
+
+Use server-side authorization for every sensitive operation.
+
+Never trust frontend validation alone.
+
+23. INSTALLATION WIZARD
+
+Create install.php.
+
+Installation process:
+
+1. Welcome.
+2. PHP requirements check.
+3. PHP extension check.
+4. Directory permission check.
+5. MySQL configuration.
+6. Database connection test.
+7. Automatic database creation.
+8. Database table installation.
+9. Initial administrator creation.
+10. School information setup.
+11. Installation completion.
+
+After installation:
+
+- Create installation lock.
+- Disable installer.
+- Redirect to login.
+- Protect configuration files.
+- Display helpful errors.
+
+Make it compatible with cPanel, shared hosting, and VPS.
+
+24. PROJECT FOLDER STRUCTURE
+
+school-erp/
+app/
+Controllers/
+Models/
+Services/
+Middleware/
+Helpers/
+Validators/
+
+config/
+app.php
+database.php
+
+database/
+migrations/
+seeders/
+
+public/
+index.php
+assets/
+css/
+js/
+images/
+
+resources/
+views/
+layouts/
+components/
+auth/
+admin/
+teacher/
+student/
+parent/
+accountant/
+librarian/
+
+lang/
+  en.php
+  bn.php
+
+routes/
+web.php
+
+storage/
+cache/
+logs/
+backups/
+private_uploads/
+
+vendor/
+.env.example
+composer.json
+install.php
+README.md
+
+Sensitive uploads and configuration must remain outside the public web root wherever hosting permits.
+
+25. BACKUP AND MAINTENANCE
+
+- Manual database backup.
+- Automatic scheduled backups.
+- Database backup download.
+- Secure restoration.
+- Activity monitoring.
+- Error logs.
+- Maintenance mode.
+- Backup retention configuration.
+
+Support cron-based backups when available.
+
+Never expose database backups through public URLs.
+
+26. ADVANCED RECOMMENDED FEATURES
+
+Progressive Web App (PWA)
+
+- Installable web application.
+- App icon.
+- Web app manifest.
+- Optional offline access to non-sensitive static resources.
+- Mobile-friendly experience.
+
+Do not cache private student, parent, or financial pages in shared browser caches.
+
+Multi-Campus Support
+
+Allow an organization to manage multiple campuses.
+
+- Separate campus information.
+- Campus-specific classes.
+- Campus-specific teachers.
+- Campus-specific reports.
+- Campus-based permissions.
+
+Keep the single-school setup simple. Multi-campus functionality must be optional.
+
+Advanced Audit System
+
+Record:
+
+- Login activity.
+- Student updates.
+- Fee collection.
+- Result changes.
+- Attendance modifications.
+- Administrative actions.
+
+Smart Search
+
+Implement a fast global search for:
+
+- Students.
+- Teachers.
+- Employees.
+- Classes.
+- Payments.
+- Invoices.
+
+Use indexed database queries and permission-aware search results.
+
+27. TESTING AND QUALITY ASSURANCE
+
+Test every important workflow.
+
+Authentication:
+
+- Login.
+- Logout.
+- Password reset.
+- Permission checks.
+
+Student:
+
+- Create.
+- Update.
+- Search.
+- Archive.
+- Promote.
+
+Attendance:
+
+- Mark attendance.
+- QR scanning.
+- Duplicate prevention.
+- Reports.
+
+Examinations:
+
+- Create examination.
+- Enter marks.
+- Calculate results.
+- Publish results.
+
+Finance:
+
+- Generate invoice.
+- Record payment.
+- Partial payment.
+- Calculate outstanding balance.
+- Generate receipt.
+
+Performance:
+
+- Test with thousands of sample students.
+- Test large student lists.
+- Test pagination.
+- Test dashboard query performance.
+- Test concurrent requests.
+- Test on low-end Android devices.
+
+Fix all critical bugs before declaring the application complete.
+
+28. DEVELOPMENT RULES
+
+IMPORTANT:
+
+1. Do not create a static frontend demo.
+2. Do not use hardcoded dashboard statistics.
+3. Every module must connect to the actual database.
+4. Every CRUD operation must work.
+5. Every button must have a real function.
+6. Never create fake functionality.
+7. Do not leave placeholder pages.
+8. Do not duplicate code unnecessarily.
+9. Do not load unnecessary libraries.
+10. Do not use excessive JavaScript.
+11. Do not create unoptimized database queries.
+12. Do not load unlimited database records.
+13. Always implement pagination.
+14. Always validate input.
+15. Always verify authorization.
+16. Keep the system lightweight.
+17. Prioritize security and performance.
+18. Maintain consistent UI design.
+19. Test modules before integrating them.
+20. Ensure the application works on shared hosting and VPS.
+
+29. DEVELOPMENT PHASES
+
+Develop the system in the following order.
+
+PHASE 1: Foundation
+
+- Project architecture.
+- Database.
+- Authentication.
+- RBAC.
+- Admin layout.
+- Dashboard.
+
+PHASE 2: Academic Management
+
+- Students.
+- Teachers.
+- Employees.
+- Classes.
+- Sections.
+- Subjects.
+- Academic sessions.
+
+PHASE 3: Academic Operations
+
+- Attendance.
+- QR attendance.
+- Examination.
+- Results.
+- Class routine.
+- Homework.
+
+PHASE 4: Finance
+
+- Fee structures.
+- Invoices.
+- Payments.
+- Expenses.
+- Financial reports.
+
+PHASE 5: Additional Modules
+
+- Library.
+- Transport.
+- Admissions.
+- Certificates.
+- Communication.
+
+PHASE 6: Advanced Features
+
+- PWA.
+- Multi-campus.
+- Analytics.
+- Global search.
+- Backups.
+
+PHASE 7: Finalization
+
+- Performance testing.
+- Security testing.
+- Bug fixing.
+- Installation testing.
+- Documentation.
+
+Do not move to the next phase until the previous phase has been tested and its critical functionality works.
+
+30. FINAL DELIVERABLES
+
+Provide a complete project containing:
+
+- Full PHP source code.
+- MySQL database schema.
+- Database migrations.
+- Seed data.
+- Complete installation wizard.
+- All frontend assets.
+- All backend modules.
+- Authentication and RBAC.
+- Complete dashboards.
+- Responsive UI.
+- PDF and Excel export.
+- Documentation.
+- Installation instructions.
+- Configuration example.
+
+The final application must be deployable on a real hosting environment.
+
+FINAL INSTRUCTION
+
+Build this School ERP as a professional enterprise-level application with the speed and simplicity of a lightweight SaaS platform.
+
+Performance, security, reliability, and usability are the highest priorities.
+
+Do not attempt to build everything in one untested implementation.
+
+Develop, test, optimize, and integrate each module carefully.
+
+The finished product must be a genuinely functional School Management ERP System, not merely a visually attractive dashboard.
